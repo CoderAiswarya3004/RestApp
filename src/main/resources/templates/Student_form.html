@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Form | Neon Pulse Registration</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            min-height: 100vh;
+            background: radial-gradient(circle at 20% 30%, #0a0f1e, #03050b);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+       
+        body::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: repeating-linear-gradient(0deg, 
+                rgba(0, 255, 255, 0.02) 0px, 
+                rgba(0, 255, 255, 0.02) 2px,
+                transparent 2px,
+                transparent 6px);
+            pointer-events: none;
+            z-index: 1;
+        }
+
+       
+        body::after {
+            content: "";
+            position: absolute;
+            width: 80vmax;
+            height: 80vmax;
+            background: radial-gradient(circle, rgba(255, 0, 200, 0.15) 0%, rgba(0, 255, 255, 0) 70%);
+            top: -30vmax;
+            right: -20vmax;
+            border-radius: 50%;
+            pointer-events: none;
+            filter: blur(80px);
+            z-index: 0;
+        }
+
+        
+        .cyber-card {
+            background: rgba(12, 20, 35, 0.75);
+            backdrop-filter: blur(14px);
+            border-radius: 3rem;
+            border: 1px solid rgba(0, 255, 255, 0.3);
+            box-shadow: 0 25px 45px rgba(0, 0, 0, 0.5), 0 0 0 2px rgba(0, 255, 255, 0.1) inset, 0 0 20px rgba(0, 255, 255, 0.2);
+            width: 100%;
+            max-width: 620px;
+            padding: 2rem 2.2rem 2.8rem;
+            transition: all 0.3s ease;
+            z-index: 10;
+            position: relative;
+        }
+
+        .cyber-card:hover {
+            border-color: rgba(255, 0, 200, 0.6);
+            box-shadow: 0 30px 50px rgba(0, 0, 0, 0.6), 0 0 0 2px rgba(255, 0, 200, 0.3) inset, 0 0 32px rgba(255, 0, 200, 0.4);
+        }
+
+       
+        .glitch-title {
+            font-size: 2.4rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            text-align: center;
+            margin-bottom: 0.5rem;
+            position: relative;
+            color: #0ff;
+            text-shadow: 0.05em 0 0 rgba(255, 0, 200, 0.7), -0.05em -0.025em 0 rgba(0, 255, 255, 0.7);
+            animation: flicker 3s infinite;
+        }
+
+        .glitch-title span {
+            display: inline-block;
+            animation: glitch-skew 2.5s infinite;
+        }
+
+        @keyframes flicker {
+            0%, 100% { opacity: 1; text-shadow: 0.05em 0 0 #ff00c8, -0.05em -0.025em 0 #0ff; }
+            25% { opacity: 0.9; text-shadow: -0.05em 0 0 #0ff, 0.05em 0.025em 0 #ff00c8; }
+            50% { opacity: 1; text-shadow: 0.08em 0.02em 0 #ff00c8, -0.08em -0.02em 0 cyan; }
+            75% { opacity: 0.95; text-shadow: -0.03em 0.01em 0 cyan, 0.03em -0.01em 0 #ff00c8; }
+        }
+
+        @keyframes glitch-skew {
+            0%, 100% { transform: skew(0deg); }
+            20% { transform: skew(2deg); }
+            40% { transform: skew(-1.5deg); }
+            60% { transform: skew(1deg); }
+            80% { transform: skew(-0.5deg); }
+        }
+
+        .subhead {
+            text-align: center;
+            color: #b0e0ff;
+            font-weight: 400;
+            letter-spacing: 1px;
+            font-size: 0.9rem;
+            border-bottom: 1px dashed rgba(0, 255, 255, 0.4);
+            display: inline-block;
+            width: auto;
+            margin: 0 auto 1.8rem;
+            padding-bottom: 0.4rem;
+            backdrop-filter: blur(4px);
+        }
+
+        
+        .message-area {
+            background: rgba(0, 0, 0, 0.5);
+            border-left: 5px solid #ff6600;
+            border-radius: 14px;
+            padding: 0.8rem 1.2rem;
+            margin-bottom: 2rem;
+            font-weight: 500;
+            font-size: 0.95rem;
+            backdrop-filter: blur(4px);
+            transition: all 0.2s;
+            word-break: break-word;
+        }
+
+        .message-area i {
+            margin-right: 10px;
+            color: #ffaa44;
+        }
+
+        
+        .form-group {
+            margin-bottom: 1.8rem;
+            position: relative;
+        }
+
+        label {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #b3f0ff;
+            letter-spacing: 0.5px;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            transition: 0.2s;
+        }
+
+        label i {
+            font-size: 1.1rem;
+            color: #ff44cc;
+            text-shadow: 0 0 3px magenta;
+        }
+
+        .cyber-input {
+            width: 100%;
+            background: rgba(0, 5, 15, 0.7);
+            border: 1.5px solid #2c3e66;
+            border-radius: 20px;
+            padding: 14px 20px;
+            font-size: 1rem;
+            font-family: 'Inter', monospace;
+            color: #eef5ff;
+            transition: all 0.25s ease;
+            outline: none;
+            backdrop-filter: blur(5px);
+        }
+
+        .cyber-input:focus {
+            border-color: #0ff;
+            box-shadow: 0 0 15px rgba(0, 255, 255, 0.5), 0 0 0 2px rgba(0, 255, 255, 0.2);
+            background: rgba(5, 15, 30, 0.9);
+            transform: scale(1.01);
+        }
+
+        .cyber-input::placeholder {
+            color: #6a7c9f;
+            font-size: 0.85rem;
+            letter-spacing: 0.3px;
+        }
+
+        
+        label .required-star {
+            color: #ff3b6f;
+            margin-left: 5px;
+            font-size: 1rem;
+        }
+
+        
+        .btn-save {
+            width: 100%;
+            background: linear-gradient(95deg, #ff0080, #7928ff, #00c2ff);
+            background-size: 200% auto;
+            border: none;
+            border-radius: 40px;
+            padding: 14px 20px;
+            font-weight: 800;
+            font-size: 1.3rem;
+            font-family: inherit;
+            letter-spacing: 2px;
+            color: white;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.2, 1, 0.3, 1);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4), 0 0 12px rgba(0, 255, 255, 0.6);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-save i {
+            font-size: 1.3rem;
+            transition: transform 0.2s;
+        }
+
+        .btn-save:hover {
+            background-position: right center;
+            transform: scale(1.02);
+            box-shadow: 0 12px 28px black, 0 0 25px #ff00cc, 0 0 15px cyan;
+            letter-spacing: 3px;
+        }
+
+        .btn-save:hover i {
+            transform: translateX(6px) rotate(5deg);
+        }
+
+        .btn-save:active {
+            transform: scale(0.98);
+        }
+
+        
+        .floating-shapes {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            overflow: hidden;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .shape {
+            position: absolute;
+            background: rgba(0, 255, 255, 0.2);
+            backdrop-filter: blur(3px);
+            border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+            animation: morph 18s infinite alternate;
+        }
+
+        .shape1 {
+            width: 250px;
+            height: 250px;
+            top: -80px;
+            left: -100px;
+            background: radial-gradient(circle, rgba(255, 0, 200, 0.2), rgba(0, 255, 255, 0.05));
+            animation-duration: 22s;
+        }
+
+        .shape2 {
+            width: 180px;
+            height: 180px;
+            bottom: -40px;
+            right: -50px;
+            background: radial-gradient(circle, rgba(0, 200, 255, 0.25), rgba(255, 0, 150, 0.08));
+            animation-duration: 16s;
+            animation-direction: alternate-reverse;
+        }
+
+        @keyframes morph {
+            0% { border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%; transform: rotate(0deg) translate(10px, 10px); }
+            100% { border-radius: 70% 30% 30% 70% / 60% 40% 60% 40%; transform: rotate(20deg) translate(-20px, 30px); }
+        }
+
+        
+        @media (max-width: 550px) {
+            .cyber-card {
+                padding: 1.6rem;
+            }
+            .glitch-title {
+                font-size: 1.8rem;
+            }
+            .btn-save {
+                font-size: 1.1rem;
+                padding: 12px;
+            }
+        }
+
+      
+        @keyframes pulseBorder {
+            0% { border-color: #2c3e66; }
+            50% { border-color: #ff44cc; }
+            100% { border-color: #2c3e66; }
+        }
+
+        .cyber-input:invalid:focus {
+            animation: pulseBorder 0.8s ease;
+        }
+
+       
+        .cyber-input:invalid {
+            box-shadow: none;
+        }
+
+        hr {
+            border-color: rgba(0, 255, 255, 0.2);
+            margin: 1rem 0;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 1.5rem;
+            font-size: 0.7rem;
+            color: #5d7a9a;
+            letter-spacing: 1px;
+        }
+
+        footer i {
+            color: #ff44aa;
+        }
+    </style>
+</head>
+<body>
+
+<div class="floating-shapes">
+    <div class="shape shape1"></div>
+    <div class="shape shape2"></div>
+</div>
+
+<div class="cyber-card">
+    <div class="glitch-title">
+        <span>⚡ STUDENT REGISTRATION ⚡</span>
+    </div>
+    <div style="text-align: center;">
+        <div class="subhead">
+            <i class="fas fa-id-card"></i>  ENTER THE MATRIX OF KNOWLEDGE
+        </div>
+    </div>
+
+    
+    <div th:if="${message}" class="message-area" th:text="${message}">
+        <i class="fas fa-skull-crossbones"></i> <span>Demo message: Registration ready!</span>
+    </div>
+  
+
+    <form th:action="@{/savestudent}" th:object="${student}" method="post">
+        
+        <div class="form-group">
+            <label>
+                <i class="fas fa-user-astronaut"></i> Full Name
+                <span class="required-star">*</span>
+            </label>
+            <input type="text" th:field="*{name}" class="cyber-input" placeholder="e.g., Nova Z. Volt" required>
+        </div>
+
+        
+        <div class="form-group">
+            <label>
+                <i class="fas fa-envelope-open-text"></i> Email Address
+                <span class="required-star">*</span>
+            </label>
+            <input type="text" th:field="*{email}" class="cyber-input" placeholder="neon.warrior@cyber.edu" required>
+        </div>
+
+        
+        <div class="form-group">
+            <label>
+                <i class="fas fa-mobile-alt"></i> Phone Number
+                <span class="required-star">*</span>
+            </label>
+            <input type="text" th:field="*{phone}" class="cyber-input" placeholder="+1 (800) 555-9999" required>
+        </div>
+
+       
+        <div class="form-group">
+            <label>
+                <i class="fas fa-brain"></i> Course / Specialization
+                <span class="required-star">*</span>
+            </label>
+            <input type="text" th:field="*{course}" class="cyber-input" placeholder="e.g., Quantum Computing, Cyberpunk AI" required>
+        </div>
+
+       
+        <button type="submit" class="btn-save">
+            <i class="fas fa-save"></i>  SAVE RECORD  <i class="fas fa-arrow-right"></i>
+        </button>
+
+        <hr>
+        <footer>
+            <i class="fas fa-shield-alt"></i> encrypted transmission • all fields mandatory • neon grid active
+        </footer>
+    </form>
+</div>
+
+</body>
+</html>
